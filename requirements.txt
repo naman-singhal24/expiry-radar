@@ -1,0 +1,5 @@
+streamlit>=1.50.0
+pandas>=2.2.0
+pillow>=10.0.0
+pytesseract>=0.3.10
+pytest>=8.0.0
