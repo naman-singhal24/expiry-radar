@@ -1,5 +1,7 @@
 # 🌿 ExpiryRadar
 
+**🚀 Live App:** [https://expiry-radar-msj6fdjzybq9gzwuwxmtpq.streamlit.app/](https://expiry-radar-msj6fdjzybq9gzwuwxmtpq.streamlit.app/)
+
 > **"We don't just track expiry dates. We predict which medicines will expire unsold and tell the shop what to do while cash can still be saved."**
 
 ExpiryRadar is a calm, phone-and-desktop-friendly expiry-risk advisor built for small Indian pharmacies, medical stores, and primary health clinics (PHCs).
