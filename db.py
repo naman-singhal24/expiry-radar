@@ -92,6 +92,10 @@ def init_db(db_path: Path | str = DEFAULT_DB_PATH, seed_if_empty: bool = True) -
                 area TEXT NOT NULL DEFAULT '',
                 fast_moving_categories TEXT NOT NULL DEFAULT 'Year-Round'
             );
+
+            CREATE INDEX IF NOT EXISTS idx_batches_med_status ON batches (medicine_id, status, expiry_date);
+            CREATE INDEX IF NOT EXISTS idx_counts_med_date ON stock_counts (medicine_id, counted_at);
+            CREATE INDEX IF NOT EXISTS idx_actions_status_date ON action_logs (status, acted_at);
             """
         )
 

@@ -26,6 +26,7 @@ from ocr_parser import (
     parse_label_text,
 )
 from risk_engine import get_seasonal_alerts, match_partner_shop, score_inventory
+from ui_styles import UI_TEXT, build_theme_css, render_action_glass_html, render_metric_bento_html
 
 
 class TestExpiryRadarCore(unittest.TestCase):
@@ -243,6 +244,38 @@ class TestExpiryRadarCore(unittest.TestCase):
         self.assertEqual(inv.items[0].batch_no, "AZ9921")
         self.assertEqual(inv.items[0].qty, 20)
         self.assertEqual(inv.items[0].schedule_type, "H")
+
+    def test_accessibility_components_and_hindi_copy(self) -> None:
+        self.assertEqual(set(UI_TEXT["en"].keys()), set(UI_TEXT["hi"].keys()))
+        css = build_theme_css(large_text=True)
+        self.assertIn(":focus-visible", css)
+        self.assertIn(".skip-link", css)
+
+        card = render_action_glass_html(
+            card_cls="glass-red",
+            tag="35 days left",
+            medicine_name="Azithral <500>",
+            action_text="Return to Mahavir",
+            loss_text="₹460",
+            units_text="(5 strips)",
+            pct=40,
+            fill_color="#E07A5F",
+        )
+        self.assertIn('role="progressbar"', card)
+        self.assertIn('aria-valuenow="40"', card)
+        self.assertIn("Azithral &lt;500&gt;", card)
+
+        bento = render_metric_bento_html(
+            title="Cash at Risk",
+            subtitle="10 urgent",
+            value_text="₹6,408",
+            unit_text="unsold",
+            icon_char="⚠",
+            svg_markup='<svg aria-hidden="true"></svg>',
+            aria_summary="₹6,408 at risk",
+        )
+        self.assertIn('role="status"', bento)
+        self.assertIn('aria-label="Cash at Risk: ₹6,408 at risk"', bento)
 
 
 if __name__ == "__main__":
